@@ -28,14 +28,14 @@ Install build tools
 
 Fetch sources
 
-    fetch https://github.com/OpenRC/openrc/archive/refs/tags/0.64.1.tar.gz -o openrc-0.64.1.tar.gz
+    fetch https://github.com/OpenRC/openrc/archive/refs/tags/0.64.4.tar.gz -o openrc-0.64.4.tar.gz
     fetch https://github.com/eradman/freebsd-openrc/archive/refs/heads/master.tar.gz -o freebsd-openrc.tar.gz
-    tar -zxf openrc-0.64.1.tar.gz
+    tar -zxf openrc-0.64.4.tar.gz
     tar -zxf freebsd-openrc.tar.gz
 
 Build/install OpenRC
 
-    cd ~/openrc-0.64.1
+    cd ~/openrc-0.64.4
     meson setup build
     cd build
     meson compile
