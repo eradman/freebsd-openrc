@@ -54,8 +54,12 @@ Install FreeBSD services
     rc-update add zfs boot
     rc-update add sshd default
 
-    vi /etc/conf.d/hostname
     reboot
+
+If ZFS is also the root file system
+
+    echo 'rc_need="zfs"' >> /etc/conf.d/localmount
+    rc-update -u
 
 Networking
 ----------
