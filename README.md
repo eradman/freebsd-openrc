@@ -4,6 +4,7 @@ FreeBSD + OpenRC
 Daemons from base:
 
 * cron
+* ctld
 * ntpd
 * sshd
 * wlan

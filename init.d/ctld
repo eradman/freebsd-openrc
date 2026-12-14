@@ -1,0 +1,21 @@
+#!/sbin/openrc-run
+#
+
+depend()
+{
+	use logger dns net
+	need localmount
+}
+
+name="ctld"
+description="iSCSI target daemon"
+
+command="/usr/sbin/${name}"
+command_args="-f /etc/ctl.conf"
+pidfile="/var/run/${name}.pid"
+
+start_pre()
+{
+	# config test
+	eval ${command} ${command_args} -t
+}
