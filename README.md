@@ -54,6 +54,8 @@ Install FreeBSD services
     rc-update add zfs boot
     rc-update add sshd default
 
+    echo 'syslogd_args="-C -c -s"' > /etc/conf.d/syslogd
+
     reboot
 
 If ZFS is also the root file system
