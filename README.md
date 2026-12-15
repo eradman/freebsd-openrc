@@ -13,6 +13,7 @@ System mangement from base:
 
 * random
 * zfs
+* zroot
 
 Daemons from ports:
 
@@ -61,8 +62,7 @@ Install FreeBSD services
 
 If ZFS is also the root file system
 
-    echo 'rc_need="zfs"' >> /etc/conf.d/localmount
-    rc-update -u
+    rc-update add zroot boot
 
 Networking
 ----------

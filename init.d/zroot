@@ -1,0 +1,14 @@
+#!/sbin/openrc-run
+
+depend()
+{
+	before localmount
+	need root
+	keyword -stop
+}
+
+start() {
+	ebegin "Mount ZFS Root"
+	zfs mount -va
+	eend $?
+}
