@@ -1,8 +1,7 @@
 #!/sbin/openrc-run
 # Based on https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/dbus/dbus.initd
 
-name="System Message Bus"
-description="D-Bus System Message Bus"
+description="System Message Bus"
 
 extra_started_commands="reload"
 

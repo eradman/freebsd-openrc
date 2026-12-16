@@ -1,8 +1,6 @@
 #!/sbin/openrc-run
 # Based on https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/cups/cupsd.initd
 
-name="CUPS"
-
 extra_commands="checkconfig"
 extra_started_commands="reload"
 

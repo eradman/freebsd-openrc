@@ -1,5 +1,7 @@
 #!/sbin/openrc-run
 
+description="Mount ZFS root datasets"
+
 depend()
 {
 	before localmount

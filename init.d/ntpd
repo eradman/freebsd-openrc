@@ -1,8 +1,6 @@
 #!/sbin/openrc-run
-#
 
-name="ntpd"
-description="Network Time Protocol Daemon"
+description="Network time protocol daemon"
 pidfile="/var/run/ntpd.pid"
 command="/usr/sbin/ntpd"
 command_args="-c /etc/ntp.conf -f /var/db/ntp/ntpd.drift -p $pidfile"

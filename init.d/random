@@ -1,6 +1,6 @@
 #!/sbin/openrc-run
 
-description="Initializes the random number generator."
+description="Save/load entropy"
 
 depend()
 {

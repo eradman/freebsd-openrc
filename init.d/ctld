@@ -1,5 +1,4 @@
 #!/sbin/openrc-run
-#
 
 depend()
 {
@@ -7,7 +6,6 @@ depend()
 	need localmount
 }
 
-name="ctld"
 description="iSCSI target daemon"
 
 command="/usr/sbin/${name}"

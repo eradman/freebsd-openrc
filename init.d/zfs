@@ -1,5 +1,7 @@
 #!/sbin/openrc-run
 
+description="Import zpools, and mount/export datasets"
+
 depend()
 {
 	before bootmisc logger network

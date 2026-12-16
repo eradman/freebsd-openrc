@@ -1,11 +1,10 @@
 #!/sbin/openrc-run
 # Based on https://github.com/freebsd/freebsd-src/blob/main/libexec/rc/rc.d/sshd
 
-name="sshd"
-command=/usr/sbin/sshd
-command_args=$sshd_args
-pidfile=/var/run/sshd.pid
-required_files=/etc/ssh/sshd_config
+description="OpenSSH server"
+command="/usr/sbin/sshd"
+pidfile="/var/run/sshd.pid"
+required_files="/etc/ssh/sshd_config"
 extra_commands="keygen configtest"
 
 depend()
