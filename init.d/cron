@@ -1,11 +1,8 @@
 #!/sbin/openrc-run
-# Based on https://github.com/trueos/trueos/commit/ce45f7cee0f02e6e9d6b86ca5a0b865c69feb39e
 
 description="Daemon to execute scheduled commands"
-command="/usr/sbin/${name}"
-command_args_foreground="-n -s"
-pidfile="/var/run/supervised-cron.pid"
-supervisor="supervise-daemon"
+command="/usr/sbin/cron"
+pidfile="/var/run/cron.pid"
 
 depend() {
 	use clock logger
