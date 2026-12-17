@@ -1,12 +1,11 @@
 #!/sbin/openrc-run
 # Based on https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/dbus/dbus.initd
 
-description="System Message Bus"
-extra_started_commands="reload"
+description="System message bus"
 command="/usr/local/bin/dbus-daemon"
-command_args="--system --nofork --nopidfile --syslog-only ${command_args:-}"
+command_args="--system --nofork --nopidfile --syslog-only"
 command_background="yes"
-pidfile="/var/run/$RC_SVCNAME.pid"
+pidfile="/var/run/dbus.pid"
 
 depend() {
 	need localmount
@@ -15,18 +14,9 @@ depend() {
 
 start_pre() {
 	checkpath -d -m755 -o "${command_user:-root:messagebus}" /var/run/dbus || return 1
-
-	/usr/local/bin/dbus-uuidgen --ensure="${machine_id:-/etc/machine-id}"
+	/usr/local/bin/dbus-uuidgen --ensure="/etc/machine-id"
 }
 
 stop_post() {
 	[ ! -S /var/run/dbus/system_bus_socket ] || rm -f /var/run/dbus/system_bus_socket
-}
-
-reload() {
-	ebegin "Reloading $name configuration"
-	/usr/local/bin/dbus-send --print-reply --system --type=method_call \
-			--dest=org.freedesktop.DBus \
-			/ org.freedesktop.DBus.ReloadConfig > /dev/null
-	eend $?
 }
