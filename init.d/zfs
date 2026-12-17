@@ -8,12 +8,11 @@ depend()
 	keyword -stop
 }
 
-ZPOOL_CACHE="/etc/zfs/zpool.cache"
-
 start() {
 	ebegin "Mount ZFS Pools"
+	local zpool_cache="/etc/zfs/zpool.cache"
 
-	zpool import -c $ZPOOL_CACHE -aN
+	zpool import -c ${zpool_cache} -aN
 	zfs mount -va
 	zfs share -a
 	touch /etc/zfs/exports
@@ -25,9 +24,4 @@ stop()
 	zfs unshare -a
 	zfs unmount -a
 	eend 0
-}
-
-status()
-{
-	zpool list
 }

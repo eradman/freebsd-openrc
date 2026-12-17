@@ -1,6 +1,6 @@
 #!/sbin/openrc-run
 
-description="Save/load entropy"
+description="Load/save entropy data"
 
 depend()
 {

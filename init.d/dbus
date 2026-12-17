@@ -2,9 +2,7 @@
 # Based on https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/dbus/dbus.initd
 
 description="System Message Bus"
-
 extra_started_commands="reload"
-
 command="/usr/local/bin/dbus-daemon"
 command_args="--system --nofork --nopidfile --syslog-only ${command_args:-}"
 command_background="yes"

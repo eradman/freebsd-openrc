@@ -12,11 +12,11 @@ depend()
 	after bootmisc ntp-client
 }
 
-LEAPSEC_URL="https://data.iana.org/time-zones/data/leap-seconds.list"
-
 start_pre()
 {
+	local leapsec_src="https://data.iana.org/time-zones/data/leap-seconds.list"
+
 	[ -f /var/db/ntpd.leap-seconds.list ] || {
-		fetch -o /var/db/ntpd.leap-seconds.list $LEAPSEC_URL
+		fetch -o /var/db/ntpd.leap-seconds.list ${leapsec_src}
 	}
 }
