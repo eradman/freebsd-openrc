@@ -1,6 +1,6 @@
 #!/sbin/openrc-run
 
-description="Wireless interface"
+description="Wireless LAN"
 command="/usr/sbin/wpa_supplicant"
 command_args="$wpa_supplicant_args -B -c /etc/wpa_supplicant.conf -D bsd -i wlan0"
 

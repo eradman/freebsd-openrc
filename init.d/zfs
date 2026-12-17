@@ -9,7 +9,7 @@ depend()
 }
 
 start() {
-	ebegin "Mount ZFS Pools"
+	ebegin "Importng ZFS pools"
 	local zpool_cache="/etc/zfs/zpool.cache"
 
 	zpool import -c ${zpool_cache} -aN
