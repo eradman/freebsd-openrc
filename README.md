@@ -24,18 +24,12 @@ Daemons from ports:
 Installation
 ------------
 
-Install build tools
+Build/install OpenRC
 
     pkg install -y meson ninja
 
-Fetch sources
-
     fetch https://github.com/OpenRC/openrc/archive/refs/tags/0.64.4.tar.gz -o openrc-0.64.4.tar.gz
-    fetch https://github.com/eradman/freebsd-openrc/archive/refs/heads/master.tar.gz -o freebsd-openrc.tar.gz
     tar -zxf openrc-0.64.4.tar.gz
-    tar -zxf freebsd-openrc.tar.gz
-
-Build/install OpenRC
 
     cd ~/openrc-0.64.4
     meson setup build
@@ -44,6 +38,9 @@ Build/install OpenRC
     meson install --destdir /
 
 Install FreeBSD services
+
+    fetch https://github.com/eradman/freebsd-openrc/archive/refs/heads/master.tar.gz -o freebsd-openrc.tar.gz
+    tar -zxf freebsd-openrc.tar.gz
 
     cd ~/freebsd-openrc-master
     for svc in `ls init.d`; do
@@ -57,8 +54,6 @@ Install FreeBSD services
     rc-update add sshd default
 
     echo 'syslogd_args="-C -c -s"' > /etc/conf.d/syslogd
-
-    reboot
 
 If ZFS is also the root file system
 

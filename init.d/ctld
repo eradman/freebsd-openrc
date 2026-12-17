@@ -1,9 +1,9 @@
 #!/sbin/openrc-run
 
 description="iSCSI target daemon"
-command="/usr/sbin/${name}"
+command="/usr/sbin/ctld"
 command_args="-f /etc/ctl.conf"
-pidfile="/var/run/${name}.pid"
+pidfile="/var/run/ctld.pid"
 
 depend()
 {

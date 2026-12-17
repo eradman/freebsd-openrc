@@ -1,0 +1,12 @@
+#!/sbin/openrc-run
+
+description="Device state change daemon"
+command=/sbin/devd
+
+depend() {
+	need localmount
+	after bootmisc
+	before network
+	keyword -jail -prefix
+}
+
