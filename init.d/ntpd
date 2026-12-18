@@ -7,9 +7,9 @@ command_args="-c /etc/ntp.conf -f /var/db/ntp/ntpd.drift -p $pidfile"
 
 depend()
 {
+	need net
+	provide ntp-client
 	use dns
-	need localmount
-	after bootmisc ntp-client
 }
 
 start_pre()
