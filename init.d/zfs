@@ -12,7 +12,11 @@ start() {
 	ebegin "Importng ZFS pools"
 	local zpool_cache="/etc/zfs/zpool.cache"
 
-	zpool import -c ${zpool_cache} -aN
+	if [ -f $zpool_cache ]; then
+		zpool import -c ${zpool_cache} -aN
+	else
+		ewarn "${zpool_cache} does not exist, try 'zpool import -a'"
+	fi
 	zfs mount -va
 	zfs share -a
 	touch /etc/zfs/exports
